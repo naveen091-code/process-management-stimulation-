@@ -1,0 +1,7 @@
+{
+  "name": "process-management-simulator",
+  "version": "1.0.0",
+  "description": "Interactive CPU scheduling and process state simulator",
+  "scripts": { "test": "node tests/engine.test.js" },
+  "license": "MIT"
+}

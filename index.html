@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Process Management Simulator</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h1>Process management simulator</h1>
+<p class="sub">Watch processes move through the New, Ready, Running and Terminated states while the CPU scheduler picks who runs next. Compare six scheduling algorithms on the same workload.</p>
+
+<section class="panel">
+<div class="row">
+<label>Algorithm
+<select id="algo"><option value="fcfs">FCFS</option><option value="sjf">SJF (non-preemptive)</option><option value="srtf">SRTF (preemptive SJF)</option><option value="rr">Round Robin</option><option value="prio">Priority (non-preemptive)</option><option value="prio-p">Priority (preemptive)</option></select></label>
+<label id="qwrap" style="display:none">Time quantum<input id="quantum" type="number" min="1" value="3"></label>
+<label>Speed<select id="speed"><option value="900">Slow</option><option value="500" selected>Normal</option><option value="150">Fast</option></select></label>
+<button class="go" id="play">Start</button><button id="step">Step</button><button id="reset">Reset</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Processes <span class="mute">(lower priority number = higher priority)</span></h2>
+<div class="scroll"><table><thead><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Priority</th><th></th></tr></thead><tbody id="inputs"></tbody></table></div>
+<div class="row" style="margin-top:10px"><button id="add">Add process</button><button id="random">Random set</button><button id="preset">Load preset</button></div>
+</section>
+
+<section class="panel">
+<div class="live">
+<div><span class="lbl">Clock</span><div class="big" id="clock">0</div></div>
+<div><span class="lbl">CPU</span><div class="cpu" id="cpu">Idle</div></div>
+<div class="grow"><span class="lbl">Ready queue (front to back)</span><div class="queue" id="queue"></div></div>
+</div>
+<h2 style="margin-top:14px">Gantt chart</h2>
+<div class="gantt" id="gantt" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+<h2>Process states and metrics</h2>
+<div class="scroll"><table><thead><tr><th>Process</th><th>State</th><th>Remaining</th><th>Completion</th><th>Waiting</th><th>Turnaround</th><th>Response</th></tr></thead><tbody id="states"></tbody></table></div>
+<div class="stats" id="summary"></div>
+</section>
+
+<section class="panel">
+<h2>Algorithm comparison <span class="mute">(same processes; lowest average waiting time highlighted)</span></h2>
+<div class="scroll"><table><thead><tr><th>Algorithm</th><th>Avg waiting</th><th>Avg turnaround</th><th>Avg response</th><th>Context switches</th><th>CPU util.</th></tr></thead><tbody id="compare"></tbody></table></div>
+</section>
+</main>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
